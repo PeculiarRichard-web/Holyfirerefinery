@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Holy Fire Refinery Ministries International | Goshen — The City of Refuge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@300;400;500;600&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg: #0E0C12;
+    --bg-soft: #161320;
+    --gold: #C9A267;
+    --ember: #D9622B;
+    --cream: #F2E9DC;
+    --muted: #9A9099;
+    --crimson: #7A2430;
+    --rule: rgba(201,162,103,0.18);
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+
+  html{scroll-behavior:smooth;}
+
+  body{
+    background:var(--bg);
+    color:var(--cream);
+    font-family:'Work Sans', sans-serif;
+    font-weight:300;
+    line-height:1.7;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  ::selection{background:var(--ember); color:var(--bg);}
+
+  a{color:inherit; text-decoration:none;}
+
+  .eyebrow{
+    font-family:'Space Mono', monospace;
+    font-size:0.72rem;
+    letter-spacing:0.28em;
+    text-transform:uppercase;
+    color:var(--gold);
+  }
+
+  h1,h2,h3{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    letter-spacing:-0.01em;
+    line-height:1.1;
+  }
+
+  /* ---------- NAV ---------- */
+  nav{
+    position:fixed;
+    top:0; left:0; right:0;
+    z-index:100;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:1.4rem 5%;
+    background:rgba(14,12,18,0.72);
+    backdrop-filter:blur(10px);
+    border-bottom:1px solid var(--rule);
+  }
+
+  .nav-mark{
+    font-family:'Fraunces', serif;
+    font-weight:600;
+    font-size:1.15rem;
+    letter-spacing:0.04em;
+  }
+  .nav-mark span{color:var(--ember);}
+
+  .nav-links{display:flex; gap:2.4rem;}
+  .nav-links a{
+    font-family:'Space Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.18em;
+    text-transform:uppercase;
+    color:var(--muted);
+    transition:color 0.3s;
+  }
+  .nav-links a:hover{color:var(--gold);}
+
+  .nav-toggle{display:none; font-size:1.6rem; background:none; border:none; color:var(--cream); cursor:pointer;}
+
+  /* ---------- HERO ---------- */
+  .hero{
+    position:relative;
+    min-height:100vh;
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    padding:0 6%;
+    overflow:hidden;
+  }
+
+  .ember-glow{
+    position:absolute;
+    inset:0;
+    z-index:0;
+    background:
+      radial-gradient(ellipse 60% 45% at 50% 105%, rgba(217,98,43,0.45), transparent 70%),
+      radial-gradient(ellipse 40% 30% at 30% 100%, rgba(201,162,103,0.25), transparent 70%),
+      radial-gradient(ellipse 35% 25% at 75% 110%, rgba(122,36,48,0.35), transparent 70%);
+    animation: emberPulse 7s ease-in-out infinite alternate;
+  }
+
+  @keyframes emberPulse{
+    0%{opacity:0.7; transform:translateY(0);}
+    100%{opacity:1; transform:translateY(-12px);}
+  }
+
+  .hero-content{position:relative; z-index:1; max-width:880px;}
+
+  .hero .eyebrow{margin-bottom:1.6rem; opacity:0; animation:riseIn 1s ease forwards 0.2s;}
+
+  .hero h1{
+    font-size:clamp(2.4rem, 7vw, 5.2rem);
+    margin-bottom:0.6rem;
+    opacity:0; animation:riseIn 1s ease forwards 0.4s;
+  }
+  .hero h1 em{
+    font-style:italic;
+    font-weight:300;
+    color:var(--gold);
+  }
+
+  .hero .city{
+    font-family:'Fraunces', serif;
+    font-weight:300;
+    font-style:italic;
+    font-size:clamp(1.1rem, 2.4vw, 1.6rem);
+    color:var(--ember);
+    margin-bottom:1.8rem;
+    opacity:0; animation:riseIn 1s ease forwards 0.6s;
+  }
+
+  .hero .slogan{
+    font-size:clamp(0.95rem, 1.6vw, 1.15rem);
+    color:var(--muted);
+    max-width:520px;
+    margin:0 auto 2.4rem;
+    opacity:0; animation:riseIn 1s ease forwards 0.8s;
+  }
+
+  .scripture-tags{
+    display:flex;
+    gap:1rem;
+    justify-content:center;
+    flex-wrap:wrap;
+    opacity:0; animation:riseIn 1s ease forwards 1s;
+  }
+  .scripture-tags span{
+    font-family:'Space Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.15em;
+    padding:0.55rem 1.1rem;
+    border:1px solid var(--rule);
+    border-radius:100px;
+    color:var(--gold);
+  }
+
+  @keyframes riseIn{
+    from{opacity:0; transform:translateY(18px);}
+    to{opacity:1; transform:translateY(0);}
+  }
+
+  .scroll-cue{
+    position:absolute;
+    bottom:2.4rem; left:50%;
+    transform:translateX(-50%);
+    z-index:1;
+    font-family:'Space Mono', monospace;
+    font-size:0.65rem;
+    letter-spacing:0.3em;
+    text-transform:uppercase;
+    color:var(--muted);
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:0.6rem;
+    opacity:0; animation:riseIn 1s ease forwards 1.3s;
+  }
+  .scroll-cue::after{
+    content:'';
+    width:1px; height:36px;
+    background:linear-gradient(to bottom, var(--gold), transparent);
+    animation:lineGrow 2.4s ease-in-out infinite;
+  }
+  @keyframes lineGrow{
+    0%,100%{height:36px; opacity:0.4;}
+    50%{height:48px; opacity:1;}
+  }
+
+  /* ---------- SECTION GENERAL ---------- */
+  section{
+    padding:7rem 6%;
+    max-width:1180px;
+    margin:0 auto;
+  }
+
+  .section-head{
+    display:flex;
+    flex-direction:column;
+    gap:1rem;
+    margin-bottom:3.5rem;
+    max-width:640px;
+  }
+  .section-head h2{font-size:clamp(1.8rem, 4vw, 2.8rem);}
+
+  .reveal{
+    opacity:0;
+    transform:translateY(30px);
+    transition:opacity 0.9s ease, transform 0.9s ease;
+  }
+  .reveal.visible{opacity:1; transform:translateY(0);}
+
+  /* ---------- ABOUT ---------- */
+  .about-grid{
+    display:grid;
+    grid-template-columns:1.1fr 0.9fr;
+    gap:4rem;
+    align-items:start;
+  }
+  .about-text p{color:var(--muted); margin-bottom:1.2rem; font-size:1.02rem;}
+  .about-text p strong{color:var(--cream); font-weight:500;}
+
+  .refine-card{
+    background:var(--bg-soft);
+    border:1px solid var(--rule);
+    border-radius:6px;
+    padding:2.4rem;
+  }
+  .refine-card .eyebrow{margin-bottom:1.2rem; display:block;}
+  .refine-track{
+    position:relative;
+    height:6px;
+    border-radius:100px;
+    background:linear-gradient(to right, #2a2530, var(--ember) 55%, var(--gold) 100%);
+    margin:2rem 0 1rem;
+  }
+  .refine-track::after{
+    content:'';
+    position:absolute;
+    top:-5px; left:62%;
+    width:16px; height:16px;
+    border-radius:50%;
+    background:var(--cream);
+    box-shadow:0 0 0 4px rgba(242,233,220,0.12), 0 0 18px rgba(217,98,43,0.6);
+  }
+  .refine-labels{
+    display:flex;
+    justify-content:space-between;
+    font-family:'Space Mono', monospace;
+    font-size:0.65rem;
+    letter-spacing:0.15em;
+    text-transform:uppercase;
+    color:var(--muted);
+  }
+  .refine-card p{
+    margin-top:1.6rem;
+    color:var(--muted);
+    font-size:0.95rem;
+  }
+
+  /* ---------- PILLARS ---------- */
+  .pillars-grid{
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:1px;
+    background:var(--rule);
+    border:1px solid var(--rule);
+  }
+  .pillar{
+    background:var(--bg);
+    padding:2.6rem;
+    transition:background 0.4s;
+  }
+  .pillar:hover{background:var(--bg-soft);}
+  .pillar .num{
+    font-family:'Space Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.2em;
+    color:var(--ember);
+    margin-bottom:1rem;
+    display:block;
+  }
+  .pillar h3{font-size:1.3rem; margin-bottom:0.8rem; font-weight:500;}
+  .pillar p{color:var(--muted); font-size:0.95rem;}
+
+  /* ---------- SCRIPTURE BAND ---------- */
+  .scripture-band{
+    background:var(--bg-soft);
+    border-top:1px solid var(--rule);
+    border-bottom:1px solid var(--rule);
+  }
+  .scripture-band .inner{
+    max-width:1180px;
+    margin:0 auto;
+    padding:6rem 6%;
+    display:grid;
+    grid-template-columns:repeat(2, 1fr);
+    gap:3rem;
+  }
+  .scripture-item{border-left:2px solid var(--ember); padding-left:1.6rem;}
+  .scripture-item .ref{
+    font-family:'Space Mono', monospace;
+    font-size:0.75rem;
+    letter-spacing:0.2em;
+    color:var(--gold);
+    text-transform:uppercase;
+    margin-bottom:0.7rem;
+    display:block;
+  }
+  .scripture-item p{
+    font-family:'Fraunces', serif;
+    font-style:italic;
+    font-weight:300;
+    font-size:1.15rem;
+    color:var(--cream);
+  }
+
+  /* ---------- LEADERSHIP ---------- */
+  .leader-card{
+    display:flex;
+    gap:2.6rem;
+    align-items:center;
+    flex-wrap:wrap;
+  }
+  .leader-mark{
+    width:96px; height:96px;
+    border:1px solid var(--rule);
+    border-radius:50%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-family:'Fraunces', serif;
+    font-size:2rem;
+    color:var(--gold);
+    flex-shrink:0;
+  }
+  .leader-text h3{font-size:1.4rem; margin-bottom:0.4rem; font-weight:500;}
+  .leader-text .role{
+    font-family:'Space Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.2em;
+    text-transform:uppercase;
+    color:var(--ember);
+    margin-bottom:0.8rem;
+    display:block;
+  }
+  .leader-text p{color:var(--muted); max-width:560px;}
+
+  /* ---------- CONTACT / FOOTER ---------- */
+  footer{
+    border-top:1px solid var(--rule);
+    padding:5rem 6% 3rem;
+  }
+  .footer-grid{
+    max-width:1180px;
+    margin:0 auto;
+    display:grid;
+    grid-template-columns:1.3fr 1fr 1fr;
+    gap:3rem;
+    margin-bottom:3rem;
+  }
+  .footer-grid h3{font-size:1.6rem; margin-bottom:0.8rem;}
+  .footer-grid p{color:var(--muted); font-size:0.95rem;}
+  .footer-col .eyebrow{margin-bottom:1rem; display:block;}
+  .footer-col a, .footer-col p{
+    color:var(--muted);
+    font-size:0.95rem;
+    margin-bottom:0.5rem;
+    display:block;
+    transition:color 0.3s;
+  }
+  .footer-col a:hover{color:var(--gold);}
+  .footer-bottom{
+    max-width:1180px;
+    margin:0 auto;
+    padding-top:2rem;
+    border-top:1px solid var(--rule);
+    display:flex;
+    justify-content:space-between;
+    flex-wrap:wrap;
+    gap:1rem;
+    font-family:'Space Mono', monospace;
+    font-size:0.7rem;
+    letter-spacing:0.1em;
+    color:var(--muted);
+  }
+
+  /* ---------- RESPONSIVE ---------- */
+  @media (max-width:860px){
+    .nav-links{display:none;}
+    .about-grid{grid-template-columns:1fr;}
+    .pillars-grid{grid-template-columns:1fr;}
+    .scripture-band .inner{grid-template-columns:1fr; gap:2.4rem;}
+    .footer-grid{grid-template-columns:1fr; gap:2.2rem;}
+  }
+
+  @media (prefers-reduced-motion: reduce){
+    *{animation:none !important; transition:none !important;}
+  }
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-mark">HFR <span>·</span> Goshen</div>
+  <div class="nav-links">
+    <a href="#about">About</a>
+    <a href="#pillars">Pillars</a>
+    <a href="#scripture">Scripture</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="ember-glow"></div>
+  <div class="hero-content">
+    <div class="eyebrow">Holy Fire Refinery Ministries International</div>
+    <h1>In holiness, <em>we seek God</em></h1>
+    <div class="city">Goshen — The City of Refuge</div>
+    <p class="slogan">A global ministry, planted in 2020, called to refine the Body of Christ through the Word, the Holy Spirit, and a life set apart.</p>
+    <div class="scripture-tags">
+      <span>Revelation 3:18</span>
+      <span>1 Peter 1:16</span>
+    </div>
+  </div>
+  <div class="scroll-cue">Scroll</div>
+</section>
+
+<section id="about">
+  <div class="about-grid">
+    <div class="about-text reveal">
+      <span class="eyebrow">About HFR</span>
+      <h2 style="margin:1rem 0 1.6rem;">A house for refining</h2>
+      <p>Holy Fire Refinery Ministries International — also known as <strong>Goshen, The City of Refuge</strong> — was founded on <strong>28 February 2020</strong> with a clear mandate: to extend the Kingdom of God by refining His people, opening their spiritual senses, and bringing them into alignment with His perfect will.</p>
+      <p>We exist both as a physical congregation and an online global community, carrying a church-planting vision that reaches beyond any one city. Every gathering, teaching, and prayer is shaped around one pursuit — removing impurity, and exposing believers to the truths of the Kingdom.</p>
+      <p>HFR is currently led by <strong>Apostle Richard Uchechukwu Edeh</strong>, who continues to shepherd the ministry in step with its founding mandate of holiness.</p>
+    </div>
+    <div class="refine-card reveal">
+      <span class="eyebrow">The Refining Process</span>
+      <h3 style="font-size:1.4rem; font-weight:500;">Dross to gold</h3>
+      <div class="refine-track"></div>
+      <div class="refine-labels">
+        <span>Impurity</span>
+        <span>Refinement</span>
+        <span>Glory</span>
+      </div>
+      <p>As fire separates gold from dross, HFR's ministry is built to separate what is true from what is false in the believer's walk — through the Word, the priesthood of believers, and ongoing discipleship.</p>
+    </div>
+  </div>
+</section>
+
+<section id="pillars">
+  <div class="section-head reveal">
+    <span class="eyebrow">Our Foundation</span>
+    <h2>Four pillars</h2>
+  </div>
+  <div class="pillars-grid reveal">
+    <div class="pillar">
+      <span class="num">I</span>
+      <h3>Community of True Believers</h3>
+      <p>Built on the Word, the priesthood of all believers, and a culture of ongoing discipleship that forms character, not just attendance.</p>
+    </div>
+    <div class="pillar">
+      <span class="num">II</span>
+      <h3>The Mandate of Holiness</h3>
+      <p>Carrying a clear, unapologetic call to holiness to the wider Body of Christ — set apart in conduct, conviction, and pursuit of God.</p>
+    </div>
+    <div class="pillar">
+      <span class="num">III</span>
+      <h3>Raising Kingdom Agents</h3>
+      <p>Equipping believers to carry influence, authority, and purpose into every sphere they are sent to — at home, at work, and in nations.</p>
+    </div>
+    <div class="pillar">
+      <span class="num">IV</span>
+      <h3>Witness to All Nations</h3>
+      <p>A church-planting vision that does not stop at one congregation — bearing testimony of God's holiness across cities and nations.</p>
+    </div>
+  </div>
+</section>
+
+<section id="scripture" style="padding:0; max-width:none;">
+  <div class="scripture-band">
+    <div class="inner">
+      <div class="scripture-item reveal">
+        <span class="ref">Revelation 3:18</span>
+        <p>A call to seek what is truly valuable — gold refined in the fire, garments of righteousness, and eyes opened to see clearly.</p>
+      </div>
+      <div class="scripture-item reveal">
+        <span class="ref">1 Peter 1:16</span>
+        <p>The foundation of our mandate: be holy, because the One we follow is holy. Not a suggestion — a calling.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="leadership">
+  <div class="section-head reveal">
+    <span class="eyebrow">Leadership</span>
+    <h2>Shepherding the vision</h2>
+  </div>
+  <div class="leader-card reveal">
+    <div class="leader-mark">RE</div>
+    <div class="leader-text">
+      <h3>Apostle Richard Uchechukwu Edeh</h3>
+      <span class="role">Lead Pastor, Holy Fire Refinery Ministries International</span>
+      <p>Apostle Edeh leads HFR / Goshen in its mission of refinement and holiness — guiding the congregation, online community, and church-planting vision forward in step with its founding mandate.</p>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="footer-grid">
+    <div>
+      <h3>Holy Fire Refinery<br>Ministries International</h3>
+      <p>Goshen — The City of Refuge.<br>In holiness, we seek God.</p>
+    </div>
+    <div class="footer-col">
+      <span class="eyebrow">Connect</span>
+      <a href="#">Service times</a>
+      <a href="#">Online services</a>
+      <a href="#">Prayer requests</a>
+    </div>
+    <div class="footer-col">
+      <span class="eyebrow">Ministry</span>
+      <a href="#about">About HFR</a>
+      <a href="#pillars">Our four pillars</a>
+      <a href="#scripture">Scripture foundations</a>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>© 2026 Holy Fire Refinery Ministries International — Goshen, The City of Refuge</span>
+    <span>Founded 28.02.2020</span>
+  </div>
+</footer>
+
+<script>
+  // Scroll-reveal for sections
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if(entry.isIntersecting){
+        entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, { threshold: 0.15 });
+  revealEls.forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>
